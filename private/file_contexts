@@ -1001,3 +1001,5 @@
 #############################
 # For casefolding_remover
 /system/bin/casefolding_remover u:object_r:casefolding_remover_exec:s0
+
+/data/system/app_backup_staging(/.*)? u:object_r:app_backup_staging_file:s0

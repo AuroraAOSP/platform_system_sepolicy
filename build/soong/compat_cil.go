@@ -168,6 +168,8 @@ func (f *compatTestModule) createCompatTestModule(ctx android.LoadHookContext, v
 		Srcs:              srcs,
 		Ignore_neverallow: proptools.BoolPtr(true),
 		Installable:       proptools.BoolPtr(false),
+		// // AuroraAOSP: ksu-grant permissive whitelist
+		Permissive_domains_on_user_builds: []string{"aurora_ksu_grant"},
 	})
 }
 

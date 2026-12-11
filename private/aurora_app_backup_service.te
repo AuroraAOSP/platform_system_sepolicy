@@ -1,0 +1,11 @@
+type app_data_backup_service, system_api_service, system_server_service, service_manager_type;
+
+# Keep installd writes away from generic system_data_file (which has a neverallow).
+type app_backup_staging_file, file_type, data_file_type, core_data_file_type;
+type_transition system_server system_data_file:dir app_backup_staging_file "app_backup_staging";
+allow system_server app_backup_staging_file:dir create_dir_perms;
+allow system_server app_backup_staging_file:file create_file_perms;
+allow installd app_backup_staging_file:file { read write getattr };
+
+# installd owns archive publication and app-external-data tar operations.
+allow installd media_rw_data_file:file { open read write append create setattr rename };

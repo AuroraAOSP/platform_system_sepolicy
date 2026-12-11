@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# AuroraAOSP: AuroraProxy system daemon domain.
+#
+# Declared in platform policy (rather than in the AuroraProxy system_ext policy) because
+# bpfdomain.te and bpfloader.te neverallows need to name this domain: the daemon must be
+# able to reload netd's pinned xt_bpf rule when it rewrites the mangle table, which is the
+# same pinned-BPF access netutils_wrapper is granted for iptables reloads.
+type aurora_proxy_daemon, domain, coredomain, mlstrustedsubject;
